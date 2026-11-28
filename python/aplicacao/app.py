@@ -180,3 +180,9 @@ if st.session_state.usuario_logado is None:
             st.rerun()
         else:
             st.error("E-mail ou senha inválidos, ou usuário inativo.")
+
+    with st.expander("Acesso inicial de administração"):
+        st.write("E-mail: root@email.com")
+        st.write("Senha: 1234")
+        st.caption("Altere a senha da conta administrativa após o primeiro acesso.")
+    st.stop()
