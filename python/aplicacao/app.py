@@ -187,6 +187,34 @@ if st.session_state.usuario_logado is None:
         st.caption("Altere a senha da conta administrativa após o primeiro acesso.")
     st.stop()
 
+with st.sidebar:
+    st.title("Com carinho, Flor")
+    st.write(f"**{usuario['nome_completo']}**")
+    st.caption(setor_usuario)
+    st.divider()
+
+    visiveis = list(setores.keys()) if eh_admin else [setor_usuario]
+
+    for setor in visiveis:
+        paginas = setores.get(setor, [])
+        with st.expander(setor, expanded=(st.session_state.tela_atual in paginas)):
+            for pagina in paginas:
+                if st.button(
+                    pagina,
+                    key=f"menu_{pagina}",
+                    use_container_width=True,
+                    type="primary" if st.session_state.tela_atual == pagina else "secondary"
+                ):
+                    st.session_state.tela_atual = pagina
+                    st.rerun()
+
+    st.divider()
+    if st.button("Sair", use_container_width=True):
+        st.session_state.usuario_logado = None
+        st.session_state.tela_atual = None
+        st.rerun()
+
+tela = st.session_state.tela_atual
 usuario = buscar_usuario(st.session_state.usuario_logado["id"])
 if not usuario or usuario["situacao"] != "Ativo":
     st.session_state.usuario_logado = None
