@@ -159,3 +159,13 @@ if "usuario_logado" not in st.session_state:
 
 if "tela_atual" not in st.session_state:
     st.session_state.tela_atual = None
+
+if st.session_state.usuario_logado is None:
+    st.title("Com carinho, Flor")
+    st.subheader("Sistema interno")
+    st.write("Entre com seu e-mail corporativo e sua senha.")
+
+    with st.form("form_login"):
+        email = st.text_input("E-mail corporativo")
+        senha = st.text_input("Senha", type="password")
+        entrar = st.form_submit_button("Entrar")
