@@ -272,3 +272,13 @@ if tela == "Cadastrar funcionário":
 
         st.caption("A senha deve ter de 8 a 14 caracteres, com letras maiúsculas, minúsculas e números.")
         salvar = st.form_submit_button("Cadastrar funcionário")
+
+    if salvar:
+        if setor == "Selecione":
+            st.error("Selecione um setor.")
+        else:
+            sucesso, mensagem = banco.cadastrar_usuario(nome, cpf, setor, email, senha)
+            if sucesso:
+                st.success(mensagem)
+            else:
+                st.error(mensagem)
