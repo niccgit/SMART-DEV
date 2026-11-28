@@ -186,3 +186,13 @@ if st.session_state.usuario_logado is None:
         st.write("Senha: 1234")
         st.caption("Altere a senha da conta administrativa após o primeiro acesso.")
     st.stop()
+
+usuario = buscar_usuario(st.session_state.usuario_logado["id"])
+if not usuario or usuario["situacao"] != "Ativo":
+    st.session_state.usuario_logado = None
+    st.session_state.tela_atual = None
+    st.rerun()
+
+st.session_state.usuario_logado = usuario
+setor_usuario = usuario["setor"]
+eh_admin = setor_usuario == "Administração"
