@@ -19,7 +19,6 @@ setores = {
     "Montagem": ["Fila de montagem"],
 }
 
-
 def consultar(sql, parametros=()):
     return banco.consultar(sql, parametros)
 
@@ -45,3 +44,7 @@ def formatar_data(valor):
     if not valor:
         return ""
     return str(valor)
+
+def buscar_usuario(id_usuario):
+    resultado = consultar("SELECT * FROM usuarios WHERE id = ?", (id_usuario,))
+    return resultado[0] if resultado else None
