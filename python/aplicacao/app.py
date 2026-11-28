@@ -153,3 +153,9 @@ def excluir_pedido(pedido):
             _, mensagem = banco.excluir_pedido(pedido["id"])
             st.session_state.msg_pedido_excluido = mensagem
             st.rerun()
+
+if "usuario_logado" not in st.session_state:
+    st.session_state.usuario_logado = None
+
+if "tela_atual" not in st.session_state:
+    st.session_state.tela_atual = None
