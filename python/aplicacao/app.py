@@ -124,3 +124,32 @@ def excluir_pedido(pedido):
         )
 
     erro = st.empty()
+
+    col_esq, col_dir, _ = st.columns([1.2, 1.0, 1.2])
+    with col_esq:
+        confirmar = st.button(
+            "Excluir pedido",
+            type="primary",
+            use_container_width=True,
+            key=f"conf_exc_{pedido['id']}",
+        )
+    with col_dir:
+        cancelar = st.button(
+            "Cancelar",
+            type="secondary",
+            use_container_width=True,
+            key=f"canc_exc_{pedido['id']}",
+        )
+
+    if cancelar:
+        st.rerun()
+
+    if confirmar:
+        if not usuario_adm.strip() or not senha_adm:
+            erro.error("Preencha o usuário e a senha do ADM.")
+        elif not banco.autenticar_adm_exclusao(usuario_adm, senha_adm):
+            erro.error("Usuário ou senha de ADM inválidos.")
+        else:
+            _, mensagem = banco.excluir_pedido(pedido["id"])
+            st.session_state.msg_pedido_excluido = mensagem
+            st.rerun()
