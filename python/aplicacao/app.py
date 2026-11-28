@@ -169,3 +169,14 @@ if st.session_state.usuario_logado is None:
         email = st.text_input("E-mail corporativo")
         senha = st.text_input("Senha", type="password")
         entrar = st.form_submit_button("Entrar")
+
+    if entrar:
+        usuario = banco.buscar_usuario_login(email, senha)
+        if usuario:
+            st.session_state.usuario_logado = usuario
+            st.session_state.tela_atual = setores.get(
+                usuario["setor"], ["Cadastrar funcionário"]
+            )[0]
+            st.rerun()
+        else:
+            st.error("E-mail ou senha inválidos, ou usuário inativo.")
