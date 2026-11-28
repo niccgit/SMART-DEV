@@ -253,3 +253,22 @@ with st.sidebar:
         st.rerun()
 
 tela = st.session_state.tela_atual
+
+if tela == "Cadastrar funcionário":
+    st.header("Cadastrar funcionário")
+
+    with st.form("form_cadastro_funcionario", clear_on_submit=True):
+        nome = st.text_input("Nome completo*")
+        col1, col2 = st.columns(2)
+        with col1:
+            cpf = st.text_input("CPF*", max_chars=14)
+        with col2:
+            setor = st.selectbox("Setor*", ["Selecione"] + list(setores.keys()))
+        col3, col4 = st.columns(2)
+        with col3:
+            email = st.text_input("E-mail corporativo*")
+        with col4:
+            senha = st.text_input("Senha*", type="password")
+
+        st.caption("A senha deve ter de 8 a 14 caracteres, com letras maiúsculas, minúsculas e números.")
+        salvar = st.form_submit_button("Cadastrar funcionário")
