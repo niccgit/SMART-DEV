@@ -107,3 +107,20 @@ def excluir_pedido(pedido):
         """,
         unsafe_allow_html=True,
     )
+
+    col_user, col_pass = st.columns(2)
+    with col_user:
+        usuario_adm = st.text_input(
+            "USUÁRIO ADM*",
+            placeholder="Digite o usuário de algum adm",
+            key=f"adm_user_{pedido['id']}",
+        )
+    with col_pass:
+        senha_adm = st.text_input(
+            "SENHA ADM*",
+            type="password",
+            placeholder="Digite a senha de algum adm",
+            key=f"adm_pass_{pedido['id']}",
+        )
+
+    erro = st.empty()
