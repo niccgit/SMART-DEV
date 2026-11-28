@@ -48,3 +48,62 @@ def formatar_data(valor):
 def buscar_usuario(id_usuario):
     resultado = consultar("SELECT * FROM usuarios WHERE id = ?", (id_usuario,))
     return resultado[0] if resultado else None
+
+@st.dialog("Excluir pedido")
+def excluir_pedido(pedido):
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stDialog"] div[role="dialog"] {
+            background-color: #fdf6ef;
+            border-radius: 20px;
+            padding: 8px 12px 16px 12px;
+        }
+        div[data-testid="stDialog"] h2 {
+            color: #c94a38 !important;
+            font-weight: 700 !important;
+            font-size: 1.35rem !important;
+        }
+        div[data-testid="stDialog"] label p {
+            font-size: 0.78rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.04em;
+            color: #c94a38 !important;
+            text-transform: uppercase;
+        }
+        div[data-testid="stDialog"] input {
+            background-color: #ffffff !important;
+            border: 1.5px solid #f4a261 !important;
+            border-radius: 999px !important;
+            padding: 0.45rem 0.95rem !important;
+            color: #4a3525 !important;
+        }
+        div[data-testid="stDialog"] input::placeholder {
+            color: #b8a89a !important;
+        }
+        div[data-testid="stDialog"] button[kind="primary"] {
+            background-color: #c94a38 !important;
+            border: none !important;
+            color: #ffffff !important;
+            border-radius: 999px !important;
+            font-weight: 600 !important;
+            padding: 0.45rem 1.1rem !important;
+        }
+        div[data-testid="stDialog"] button[kind="primary"]:hover {
+            background-color: #b03d2d !important;
+        }
+        div[data-testid="stDialog"] button[kind="secondary"] {
+            background-color: #f7dec8 !important;
+            border: none !important;
+            color: #8c5238 !important;
+            border-radius: 999px !important;
+            font-weight: 600 !important;
+            padding: 0.45rem 1.1rem !important;
+        }
+        div[data-testid="stDialog"] button[kind="secondary"]:hover {
+            background-color: #efd0b4 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
