@@ -359,3 +359,28 @@ elif tela == "Gerenciar usuários":
                         st.success("Senha redefinida.")
                     else:
                         st.error(mensagem)
+
+        else:
+            st.write(f"Situação atual: **{funcionario['situacao']}**")
+            if funcionario["situacao"] == "Ativo":
+                if funcionario["id"] == usuario["id"]:
+                    st.warning("Não é possível inativar a conta que está em uso.")
+                elif st.button("Inativar funcionário"):
+                    executar(
+                        "UPDATE usuarios SET situacao = 'Inativo' WHERE id = ?",
+                        (funcionario["id"],)
+                    )
+                    st.success("Funcionário inativado.")
+                    st.rerun()
+            else:
+                if st.button("Ativar funcionário"):
+                    executar(
+                        "UPDATE usuarios SET situacao = 'Ativo' WHERE id = ?",
+                        (funcionario["id"],)
+                    )
+                    st.success("Funcionário ativado.")
+                    st.rerun()
+    else:
+        st.info("Nenhum funcionário cadastrado.")
+
+Mudanças: ESTRUTURA_SETORES → setores
