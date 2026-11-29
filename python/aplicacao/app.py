@@ -686,3 +686,27 @@ elif tela == "Catálogo de produtos":
         ]), use_container_width=True, hide_index=True)
     else:
         st.info("Nenhum produto encontrado.")
+
+  st.subheader("Cadastrar produto")
+    with st.form("novo_produto", clear_on_submit=True):
+        tipo = st.selectbox("Tipo", ["Buquê", "Acessório"])
+        nome = st.text_input("Nome do produto")
+        variacao = st.text_input("Variação")
+        preco_txt = st.text_input("Preço")
+        descricao = st.text_area("Descrição")
+        salvar = st.form_submit_button("Cadastrar produto")
+
+    if salvar:
+        preco = converter_valor(preco_txt)
+        if not nome.strip() or not variacao.strip() or not descricao.strip():
+            st.error("Preencha nome, variação e descrição.")
+        elif preco is None or preco <= 0:
+            st.error("Informe um preço válido maior que zero.")
+        else:
+            executar("""
+                INSERT INTO produtos
+                (tipo, nome, variacao, preco, descricao, quantidade, estoque_minimo, situacao)
+                VALUES (?, ?, ?, ?, ?, 0, 5, 'Ativo')
+            """, (tipo, nome.strip(), variacao.strip(), preco, descricao.strip()))
+            st.success("Produto cadastrado.")
+            st.rerun()
