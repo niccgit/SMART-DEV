@@ -480,3 +480,17 @@ elif tela == "Pagamentos":
             """, (funcionario, setor_func, referencia.strip(), valor))
             st.success("Pagamento cadastrado.")
             st.rerun()
+
+    todos = consultar("SELECT * FROM pagamentos ORDER BY id DESC")
+    if todos:
+        st.subheader("Atualizar pagamento")
+        mapa = {
+            f"#{p['id']} - {p['funcionario']} - {p['mes_referencia']} - {p['status']}": p
+            for p in todos
+        }
+        escolha = st.selectbox("Selecione o pagamento", list(mapa.keys()))
+        pagamento = mapa[escolha]
+        if pagamento["status"] != "Pago" and st.button("Marcar como pago"):
+            executar("UPDATE pagamentos SET status = 'Pago' WHERE id = ?", (pagamento["id"],))
+            st.success("Pagamento atualizado.")
+            st.rerun()
