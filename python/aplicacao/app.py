@@ -395,3 +395,15 @@ elif tela == "Movimentações":
             "SELECT * FROM movimentacoes WHERE tipo = ? ORDER BY id DESC",
             (filtro,)
         )
+
+    if itens:
+        st.dataframe(pd.DataFrame([
+            {
+                "DATA": i["data"],
+                "DESCRIÇÃO": i["descricao"],
+                "TIPO": i["tipo"],
+                "VALOR": dinheiro(i["valor"])
+            } for i in itens
+        ]), use_container_width=True, hide_index=True)
+    else:
+        st.info("Nenhuma movimentação encontrada.")
