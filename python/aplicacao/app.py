@@ -450,3 +450,33 @@ elif tela == "Pagamentos":
         ]), use_container_width=True, hide_index=True)
     else:
         st.info("Nenhum pagamento encontrado.")
+
+    st.subheader("Cadastrar pagamento")
+    ativos = consultar("""
+        SELECT nome_completo, setor FROM usuarios
+        WHERE situacao = 'Ativo' ORDER BY nome_completo
+    """)
+    nomes = [f["nome_completo"] for f in ativos]
+
+    with st.form("novo_pagamento", clear_on_submit=True):
+        funcionario = st.selectbox("Funcionário", nomes if nomes else ["Nenhum funcionário ativo"])
+        referencia = st.text_input("Mês de referência (MM/AAAA)")
+        valor_txt = st.text_input("Valor")
+        salvar = st.form_submit_button("Cadastrar pagamento")
+
+    if salvar:
+        valor = converter_valor(valor_txt)
+        if not nomes:
+            st.error("Cadastre um funcionário ativo primeiro.")
+        elif not referencia.strip():
+            st.error("Informe o mês de referência.")
+        elif valor is None:
+            st.error("Informe um valor válido.")
+        else:
+            setor_func = next(f["setor"] for f in ativos if f["nome_completo"] == funcionario)
+            executar("""
+                INSERT INTO pagamentos (funcionario, setor, mes_referencia, valor, status)
+                VALUES (?, ?, ?, ?, 'Pendente')
+            """, (funcionario, setor_func, referencia.strip(), valor))
+            st.success("Pagamento cadastrado.")
+            st.rerun()
