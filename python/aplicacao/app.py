@@ -658,3 +658,31 @@ elif tela == "Consultar Pedidos":
 
         if st.button("Excluir pedido", key=f"excluir_{pedido['id']}"):
             excluir_pedido(pedido)
+
+
+elif tela == "Catálogo de produtos":
+    st.header("Catálogo de produtos")
+
+    produtos = consultar("SELECT * FROM produtos ORDER BY id DESC")
+    filtro_tipo = st.selectbox("Tipo de produto", ["Todos", "Buquê", "Acessório"])
+    filtro_sit = st.selectbox("Situação", ["Todas", "Ativo", "Inativo"])
+
+    visiveis = produtos
+    if filtro_tipo != "Todos":
+        visiveis = [p for p in visiveis if p["tipo"] == filtro_tipo]
+    if filtro_sit != "Todas":
+        visiveis = [p for p in visiveis if p["situacao"] == filtro_sit]
+
+    if visiveis:
+        st.dataframe(pd.DataFrame([
+            {
+                "NOME": p["nome"],
+                "TIPO": p["tipo"],
+                "VARIAÇÃO": p["variacao"],
+                "PREÇO": dinheiro(p["preco"]),
+                "ESTOQUE": p["quantidade"],
+                "SITUAÇÃO": p["situacao"]
+            } for p in visiveis
+        ]), use_container_width=True, hide_index=True)
+    else:
+        st.info("Nenhum produto encontrado.")
