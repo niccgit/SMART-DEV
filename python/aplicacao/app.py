@@ -337,3 +337,25 @@ elif tela == "Gerenciar usuários":
                     st.rerun()
                 except Exception as erro:
                     st.error(f"Não foi possível atualizar: {erro}")
+
+        elif acao == "Redefinir senha":
+            with st.form("redefinir_senha"):
+                nova_senha = st.text_input("Nova senha", type="password")
+                confirmar = st.text_input("Confirmar nova senha", type="password")
+                salvar_senha = st.form_submit_button("Redefinir senha")
+
+            if salvar_senha:
+                if nova_senha != confirmar:
+                    st.error("As senhas não coincidem.")
+                else:
+                    sucesso, mensagem = banco.atualizar_usuario(
+                        funcionario["id"],
+                        funcionario["nome_completo"],
+                        funcionario["setor"],
+                        funcionario["situacao"],
+                        nova_senha
+                    )
+                    if sucesso:
+                        st.success("Senha redefinida.")
+                    else:
+                        st.error(mensagem)
