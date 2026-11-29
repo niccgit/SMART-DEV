@@ -602,3 +602,18 @@ elif tela == "Consultar Pedidos":
         }
         escolha = st.selectbox("Selecione um pedido", list(mapa.keys()))
         pedido = mapa[escolha]
+
+        st.subheader(f"Pedido #{pedido['id']}")
+        c1, c2 = st.columns(2)
+        with c1:
+            st.write(f"**Cliente:** {pedido['nome_cliente']}")
+            st.write(f"**Buquê:** {pedido['variacao_buque']}")
+            st.write(f"**Acessório:** {pedido['variacao_acessorio']}")
+            st.write(f"**Quantidade:** {pedido['qtd_itens']}")
+            st.write(f"**Mensagem:** {pedido['mensagem_cartao'] or 'Sem mensagem'}")
+        with c2:
+            st.write(f"**Endereço:** {pedido['endereco_entrega']}")
+            st.write(f"**Entrega:** {pedido['data_hora_entrega']}")
+            st.write(f"**Produtos:** {dinheiro(pedido['valor_total'])}")
+            st.write(f"**Frete:** {dinheiro(pedido['frete_total'])}")
+            st.write(f"**Status:** {pedido['status']}")
