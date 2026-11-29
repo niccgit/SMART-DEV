@@ -494,3 +494,26 @@ elif tela == "Pagamentos":
             executar("UPDATE pagamentos SET status = 'Pago' WHERE id = ?", (pagamento["id"],))
             st.success("Pagamento atualizado.")
             st.rerun()
+
+
+elif tela == "Cadastrar novo pedido":
+    st.header("Cadastrar novo pedido")
+
+    produtos = consultar("""
+        SELECT * FROM produtos
+        WHERE situacao = 'Ativo'
+        ORDER BY nome
+    """)
+    buques = [p for p in produtos if p["tipo"] == "Buquê"]
+    acessorios = [p for p in produtos if p["tipo"] == "Acessório"]
+
+    col1, col2 = st.columns(2)
+    with col1:
+        cliente = st.text_input("Nome do cliente")
+        anonimo = st.checkbox("Pedido anônimo")
+        mapa_buque = {f"{p['nome']} - {p['variacao']} ({dinheiro(p['preco'])})": p for p in buques}
+        buque = st.selectbox("Buquê", ["Selecione"] + list(mapa_buque.keys()))
+        mapa_acessorio = {f"{p['nome']} - {p['variacao']} ({dinheiro(p['preco'])})": p for p in acessorios}
+        acessorio = st.selectbox("Acessório", ["Nenhum"] + list(mapa_acessorio.keys()))
+        mensagem = st.text_area("Mensagem do cartão")
+        endereco = st.text_area("Endereço de entrega")
