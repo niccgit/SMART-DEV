@@ -740,3 +740,14 @@ elif tela == "Catálogo de produtos":
                 """, (ed_nome.strip(), ed_tipo, ed_variacao.strip(), ed_preco, ed_descricao.strip(), produto["id"]))
                 st.success("Produto atualizado.")
                 st.rerun()
+
+        if produto["situacao"] == "Ativo":
+            if st.button("Inativar produto"):
+                executar("UPDATE produtos SET situacao = 'Inativo' WHERE id = ?", (produto["id"],))
+                st.success("Produto inativado.")
+                st.rerun()
+        else:
+            if st.button("Ativar produto"):
+                executar("UPDATE produtos SET situacao = 'Ativo' WHERE id = ?", (produto["id"],))
+                st.success("Produto ativado.")
+                st.rerun()
