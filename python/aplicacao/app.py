@@ -282,3 +282,36 @@ if tela == "Cadastrar funcionário":
                 st.success(mensagem)
             else:
                 st.error(mensagem)
+
+elif tela == "Gerenciar usuários":
+    st.header("Gerenciar funcionários")
+
+    usuarios = banco.listar_usuarios()
+    if usuarios:
+        tabela = pd.DataFrame([
+            {
+                "NOME": item["nome_completo"],
+                "CPF": item["cpf"],
+                "E-MAIL": item["email_corporativo"],
+                "SETOR": item["setor"],
+                "SITUAÇÃO": item["situacao"],
+            }
+            for item in usuarios
+        ])
+        st.dataframe(tabela, use_container_width=True, hide_index=True)
+
+        opcoes = {
+            f"{u['id']} - {u['nome_completo']} ({u['email_corporativo']})": u
+            for u in usuarios
+        }
+        escolhido = st.selectbox("Selecione um funcionário", list(opcoes.keys()))
+        funcionario = opcoes[escolhido]
+
+        if funcionario["id"] == usuario["id"]:
+            st.info("Você está selecionando sua própria conta administrativa.")
+
+        acao = st.radio(
+            "Ação",
+            ["Editar dados", "Redefinir senha", "Inativar/Ativar"],
+            horizontal=True
+        )
