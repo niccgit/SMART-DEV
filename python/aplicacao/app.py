@@ -617,3 +617,17 @@ elif tela == "Consultar Pedidos":
             st.write(f"**Produtos:** {dinheiro(pedido['valor_total'])}")
             st.write(f"**Frete:** {dinheiro(pedido['frete_total'])}")
             st.write(f"**Status:** {pedido['status']}")
+
+        with st.form("editar_pedido"):
+            cliente = st.text_input("Nome do cliente", pedido["nome_cliente"])
+            buque = st.text_input("Variação do buquê", pedido["variacao_buque"])
+            qtd = st.number_input("Quantidade", min_value=1, value=int(pedido["qtd_itens"]))
+            acessorio = st.text_input("Acessório", pedido["variacao_acessorio"])
+            mensagem = st.text_area("Mensagem", pedido["mensagem_cartao"])
+            endereco = st.text_area("Endereço", pedido["endereco_entrega"])
+            valor_txt = st.text_input("Valor dos produtos", str(pedido["valor_total"]).replace(".", ","))
+            frete_txt = st.text_input("Frete", str(pedido["frete_total"]).replace(".", ","))
+            status_lista = ["Pendente", "Em progresso", "Finalizado"]
+            indice = status_lista.index(pedido["status"]) if pedido["status"] in status_lista else 0
+            status = st.selectbox("Status", status_lista, index=indice)
+            salvar = st.form_submit_button("Salvar alterações")
