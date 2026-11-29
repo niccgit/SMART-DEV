@@ -315,3 +315,25 @@ elif tela == "Gerenciar usuários":
             ["Editar dados", "Redefinir senha", "Inativar/Ativar"],
             horizontal=True
         )
+
+       if acao == "Editar dados":
+            with st.form("editar_funcionario"):
+                novo_nome = st.text_input("Nome completo", funcionario["nome_completo"])
+                novo_cpf = st.text_input("CPF", funcionario["cpf"])
+                novo_email = st.text_input("E-mail", funcionario["email_corporativo"])
+                nomes = list(setores.keys())
+                indice = nomes.index(funcionario["setor"]) if funcionario["setor"] in nomes else 0
+                novo_setor = st.selectbox("Setor", nomes, index=indice)
+                salvar_edicao = st.form_submit_button("Salvar alterações")
+
+            if salvar_edicao:
+                try:
+                    executar("""
+                        UPDATE usuarios
+                        SET nome_completo = ?, cpf = ?, email_corporativo = ?, setor = ?
+                        WHERE id = ?
+                    """, (novo_nome.strip(), novo_cpf.strip(), novo_email.strip(), novo_setor, funcionario["id"]))
+                    st.success("Funcionário atualizado.")
+                    st.rerun()
+                except Exception as erro:
+                    st.error(f"Não foi possível atualizar: {erro}")
