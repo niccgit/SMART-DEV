@@ -517,3 +517,15 @@ elif tela == "Cadastrar novo pedido":
         acessorio = st.selectbox("Acessório", ["Nenhum"] + list(mapa_acessorio.keys()))
         mensagem = st.text_area("Mensagem do cartão")
         endereco = st.text_area("Endereço de entrega")
+
+    with col2:
+        qtd = st.number_input("Quantidade de buquês", min_value=1, value=1, step=1)
+        agendada = st.checkbox("Entrega agendada")
+        if agendada:
+            dia = st.date_input("Data da entrega", min_value=date.today())
+            hora = st.time_input("Horário da entrega")
+            entrega = datetime.combine(dia, hora).strftime("%d/%m/%Y %H:%M")
+        else:
+            entrega = "Imediata"
+            st.write("Entrega: Imediata")
+        frete_txt = st.text_input("Valor do frete", value="0,00")
