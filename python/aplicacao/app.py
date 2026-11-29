@@ -529,3 +529,36 @@ elif tela == "Cadastrar novo pedido":
             entrega = "Imediata"
             st.write("Entrega: Imediata")
         frete_txt = st.text_input("Valor do frete", value="0,00")
+
+        if buque != "Selecione":
+            preco_buque = float(mapa_buque[buque]["preco"])
+            preco_acessorio = 0.0
+            if acessorio != "Nenhum":
+                preco_acessorio = float(mapa_acessorio[acessorio]["preco"])
+            subtotal = preco_buque * int(qtd) + preco_acessorio
+            st.write(f"Subtotal dos produtos: **{dinheiro(subtotal)}**")
+        else:
+            st.write("Selecione um buquê para calcular o subtotal.")
+
+    if st.button("Criar pedido"):
+        if not anonimo and not cliente.strip():
+            st.error("Informe o nome do cliente ou marque pedido anônimo.")
+        elif buque == "Selecione":
+            st.error("Selecione um buquê.")
+        elif not endereco.strip():
+            st.error("Informe o endereço de entrega.")
+        else:
+            frete = converter_valor(frete_txt)
+            if frete is None:
+                st.error("Informe um valor de frete válido.")
+            else:
+                prod_buque = mapa_buque[buque]
+                prod_acessorio = mapa_acessorio.get(acessorio) if acessorio != "Nenhum" else None
+                total = float(prod_buque["preco"]) * int(qtd)
+                if prod_acessorio:
+                    total += float(prod_acessorio["preco"])
+                nome = "Admirador Secreto" if anonimo else cliente.strip()
+                nome_acessorio = (
+                    f"{prod_acessorio['nome']} - {prod_acessorio['variacao']}"
+                    if prod_acessorio else "Nenhum"
+                )
