@@ -562,3 +562,19 @@ elif tela == "Cadastrar novo pedido":
                     f"{prod_acessorio['nome']} - {prod_acessorio['variacao']}"
                     if prod_acessorio else "Nenhum"
                 )
+                executar("""
+                    INSERT INTO pedidos
+                    (nome_cliente, anonimo, variacao_buque, qtd_itens,
+                     variacao_acessorio, valor_total, mensagem_cartao,
+                     frete_total, endereco_entrega, entrega_agendada,
+                     data_hora_entrega, status)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pendente')
+                """, (
+                    nome, int(anonimo),
+                    f"{prod_buque['nome']} - {prod_buque['variacao']}",
+                    int(qtd), nome_acessorio,
+                    total, mensagem.strip(), frete,
+                    endereco.strip(), int(agendada), entrega
+                ))
+                st.success("Pedido cadastrado com sucesso.")
+                st.rerun()
