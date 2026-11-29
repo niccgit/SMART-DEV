@@ -631,3 +631,30 @@ elif tela == "Consultar Pedidos":
             indice = status_lista.index(pedido["status"]) if pedido["status"] in status_lista else 0
             status = st.selectbox("Status", status_lista, index=indice)
             salvar = st.form_submit_button("Salvar alterações")
+
+        if salvar:
+            valor = converter_valor(valor_txt)
+            frete = converter_valor(frete_txt)
+            if not cliente.strip() or not buque.strip() or not endereco.strip():
+                st.error("Preencha os campos obrigatórios.")
+            elif valor is None or frete is None:
+                st.error("Informe valores válidos.")
+            else:
+                executar("""
+                    UPDATE pedidos
+                    SET nome_cliente = ?, variacao_buque = ?, qtd_itens = ?,
+                        variacao_acessorio = ?, mensagem_cartao = ?,
+                        endereco_entrega = ?, valor_total = ?, frete_total = ?,
+                        status = ?
+                    WHERE id = ?
+                """, (
+                    cliente.strip(), buque.strip(), int(qtd),
+                    acessorio.strip(), mensagem.strip(),
+                    endereco.strip(), valor, frete,
+                    status, pedido["id"]
+                ))
+                st.success("Pedido atualizado.")
+                st.rerun()
+
+        if st.button("Excluir pedido", key=f"excluir_{pedido['id']}"):
+            excluir_pedido(pedido)
