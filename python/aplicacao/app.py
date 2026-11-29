@@ -429,3 +429,24 @@ elif tela == "Movimentações":
             )
             st.success("Movimentação cadastrada.")
             st.rerun()
+
+elif tela == "Pagamentos":
+    st.header("Pagamentos")
+
+    pagamentos = consultar("SELECT * FROM pagamentos ORDER BY id DESC")
+    filtro_pag = st.selectbox("Filtrar situação", ["Todos", "Pendente", "Pago"])
+    if filtro_pag != "Todos":
+        pagamentos = [p for p in pagamentos if p["status"] == filtro_pag]
+
+    if pagamentos:
+        st.dataframe(pd.DataFrame([
+            {
+                "FUNCIONÁRIO": p["funcionario"],
+                "SETOR": p["setor"],
+                "REFERÊNCIA": p["mes_referencia"],
+                "VALOR": dinheiro(p["valor"]),
+                "STATUS": p["status"]
+            } for p in pagamentos
+        ]), use_container_width=True, hide_index=True)
+    else:
+        st.info("Nenhum pagamento encontrado.")
