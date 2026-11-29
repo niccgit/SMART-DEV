@@ -578,3 +578,27 @@ elif tela == "Cadastrar novo pedido":
                 ))
                 st.success("Pedido cadastrado com sucesso.")
                 st.rerun()
+
+elif tela == "Consultar Pedidos":
+    st.header("Consultar pedidos")
+
+    if "msg_pedido_excluido" in st.session_state:
+        st.success(st.session_state.pop("msg_pedido_excluido"))
+
+    filtro = st.selectbox(
+        "Filtrar por status",
+        ["Todos", "Pendente", "Em progresso", "Finalizado"]
+    )
+    pedidos = consultar("SELECT * FROM pedidos ORDER BY id DESC")
+    if filtro != "Todos":
+        pedidos = [p for p in pedidos if p["status"] == filtro]
+
+    if not pedidos:
+        st.info("Nenhum pedido encontrado.")
+    else:
+        mapa = {
+            f"Pedido #{p['id']} - {p['nome_cliente']} - {p['status']}": p
+            for p in pedidos
+        }
+        escolha = st.selectbox("Selecione um pedido", list(mapa.keys()))
+        pedido = mapa[escolha]
