@@ -710,3 +710,33 @@ elif tela == "Catálogo de produtos":
             """, (tipo, nome.strip(), variacao.strip(), preco, descricao.strip()))
             st.success("Produto cadastrado.")
             st.rerun()
+
+  if produtos:
+        st.subheader("Editar ou alterar situação")
+        mapa = {
+            f"#{p['id']} - {p['nome']} ({p['variacao']})": p
+            for p in produtos
+        }
+        escolha = st.selectbox("Selecione o produto", list(mapa.keys()))
+        produto = mapa[escolha]
+
+        with st.form("editar_produto"):
+            ed_nome = st.text_input("Nome", produto["nome"])
+            ed_tipo = st.selectbox("Tipo", ["Buquê", "Acessório"], index=0 if produto["tipo"] == "Buquê" else 1)
+            ed_variacao = st.text_input("Variação", produto["variacao"])
+            ed_preco_txt = st.text_input("Preço", str(produto["preco"]).replace(".", ","))
+            ed_descricao = st.text_area("Descrição", produto["descricao"])
+            salvar_ed = st.form_submit_button("Salvar produto")
+
+        if salvar_ed:
+            ed_preco = converter_valor(ed_preco_txt)
+            if not ed_nome.strip() or not ed_variacao.strip() or not ed_descricao.strip() or ed_preco is None or ed_preco <= 0:
+                st.error("Verifique os campos e o preço.")
+            else:
+                executar("""
+                    UPDATE produtos
+                    SET nome = ?, tipo = ?, variacao = ?, preco = ?, descricao = ?
+                    WHERE id = ?
+                """, (ed_nome.strip(), ed_tipo, ed_variacao.strip(), ed_preco, ed_descricao.strip(), produto["id"]))
+                st.success("Produto atualizado.")
+                st.rerun()
