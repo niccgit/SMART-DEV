@@ -407,3 +407,25 @@ elif tela == "Movimentações":
         ]), use_container_width=True, hide_index=True)
     else:
         st.info("Nenhuma movimentação encontrada.")
+
+    st.subheader("Cadastrar movimentação")
+    with st.form("nova_movimentacao", clear_on_submit=True):
+        data_mov = st.date_input("Data", value=date.today())
+        descricao = st.text_input("Descrição")
+        tipo = st.selectbox("Tipo", ["Entrada", "Saida"])
+        valor_txt = st.text_input("Valor (ex.: 150,00)")
+        salvar_mov = st.form_submit_button("Salvar movimentação")
+
+    if salvar_mov:
+        valor = converter_valor(valor_txt)
+        if not descricao.strip():
+            st.error("Informe a descrição.")
+        elif valor is None:
+            st.error("Informe um valor válido e não negativo.")
+        else:
+            executar(
+                "INSERT INTO movimentacoes (data, descricao, tipo, valor) VALUES (?, ?, ?, ?)",
+                (data_mov.strftime("%d/%m/%Y"), descricao.strip(), tipo, valor)
+            )
+            st.success("Movimentação cadastrada.")
+            st.rerun()
