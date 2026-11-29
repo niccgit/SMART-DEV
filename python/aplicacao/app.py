@@ -383,4 +383,15 @@ elif tela == "Gerenciar usuários":
     else:
         st.info("Nenhum funcionário cadastrado.")
 
-Mudanças: ESTRUTURA_SETORES → setores
+
+elif tela == "Movimentações":
+    st.header("Movimentações financeiras")
+
+    filtro = st.selectbox("Filtrar por tipo", ["Todas", "Entrada", "Saida"])
+    if filtro == "Todas":
+        itens = consultar("SELECT * FROM movimentacoes ORDER BY id DESC")
+    else:
+        itens = consultar(
+            "SELECT * FROM movimentacoes WHERE tipo = ? ORDER BY id DESC",
+            (filtro,)
+        )
