@@ -233,3 +233,33 @@ def atualizar_usuario(id_usuario, nome, setor, situacao, nova_senha="",
     except sqlite3.IntegrityError:
         return False, "CPF ou e-mail já cadastrado por outro funcionário."
 
+def inativar_usuario(id_usuario):
+    return atualizar_situacao_usuario(id_usuario, "Inativo")
+
+def ativar_usuario(id_usuario):
+    return atualizar_situacao_usuario(id_usuario, "Ativo")
+
+def atualizar_situacao_usuario(id_usuario, situacao):
+    if situacao not in ("Ativo", "Inativo"):
+        return False, "Situação inválida."
+    executar("UPDATE usuarios SET situacao = ? WHERE id = ?",
+             (situacao, id_usuario))
+    return True, "Situação atualizada com sucesso!"
+
+def autenticar_adm_exclusao(email_ou_nome, senha):
+    resultado = consultar(
+        """
+        SELECT id FROM usuarios
+        WHERE setor = 'Administração'
+          AND situacao = 'Ativo'
+          AND (email_corporativo = ? COLLATE NOCASE
+               OR nome_completo = ? COLLATE NOCASE)
+          AND senha = ?
+        """,
+        (
+            email_ou_nome.strip(),
+            email_ou_nome.strip(),
+            criptografar_senha(senha)
+        )
+    )
+    return bool(resultado)
