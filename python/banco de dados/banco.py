@@ -119,3 +119,61 @@ def criar_tabelas():
     with closing(conectar()) as conexao:
         for comando in comandos:
             conexao.execute(comando)
+
+        colunas_pedidos = {
+            linha["name"]
+            for linha in conexao.execute("PRAGMA table_info(pedidos)").fetchall()
+        }
+        if "data_criacao" not in colunas_pedidos:
+            conexao.execute("ALTER TABLE pedidos ADD COLUMN data_criacao TEXT")
+        if "hora_entrega" not in colunas_pedidos:
+            conexao.execute("ALTER TABLE pedidos ADD COLUMN hora_entrega TEXT")
+
+        conexao.commit()
+
+    criar_root()
+
+def criar_root():
+    usuario = consultar(
+        "SELECT id FROM usuarios WHERE email_corporativo = ?",
+        (email_root,)
+    )
+    if not usuario:
+        executar(
+            """
+            INSERT INTO usuarios
+            (nome_completo, cpf, setor, email_corporativo, senha, situacao)
+            VALUES (?, ?, ?, ?, ?, 'Ativo')
+            """,
+            (
+                "Root",
+                "000.000.000-00",
+                "Administração",
+                email_root,
+                criptografar_senha(senha_root)
+            )
+        )
+
+def buscar_usuario_login(email, senha):
+    resultado = consultar(
+        """
+        SELECT id, nome_completo, cpf, setor,
+               email_corporativo, situacao
+        FROM usuarios
+        WHERE email_corporativo = ? COLLATE NOCASE
+          AND senha = ?
+          AND situacao = 'Ativo'
+        """,
+        (email.strip(), criptografar_senha(senha))
+    )
+    return resultado[0] if resultado else None
+
+def listar_usuarios():
+    return consultar(
+        """
+        SELECT id, nome_completo, cpf, setor,
+               email_corporativo, situacao
+        FROM usuarios
+        ORDER BY id
+        """
+    )
