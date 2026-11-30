@@ -788,3 +788,38 @@ elif tela == "Estoque":
                     ["Venda", "Montagem", "Perda/avaria", "Ajuste de estoque", "Outro"]
                 )
             salvar = st.form_submit_button("Registrar")
+
+        if salvar:
+            id_produto = mapa[escolhido]
+            if modo == "Entrada":
+                sucesso, mensagem = banco.registrar_entrada_estoque(id_produto, int(qtd))
+            else:
+                sucesso, mensagem = banco.registrar_saida_estoque(id_produto, int(qtd), motivo)
+            if sucesso:
+                st.success(mensagem)
+                st.rerun()
+            else:
+                st.error(mensagem)
+    else:
+        st.info("Cadastre um produto ativo no catálogo antes de movimentar o estoque.")
+
+    historico = consultar("""
+        SELECT me.id, p.nome AS produto, me.tipo, me.quantidade,
+               me.motivo, me.data
+        FROM movimentacoes_estoque me
+        JOIN produtos p ON p.id = me.produto_id
+        ORDER BY me.id DESC
+    """)
+    st.subheader("Histórico de movimentações")
+    if historico:
+        st.dataframe(pd.DataFrame([
+            {
+                "PRODUTO": h["produto"],
+                "TIPO": h["tipo"],
+                "QUANTIDADE": h["quantidade"],
+                "MOTIVO": h["motivo"],
+                "DATA": h["data"]
+            } for h in historico
+        ]), use_container_width=True, hide_index=True)
+    else:
+        st.info("Nenhuma movimentação de estoque registrada.")
