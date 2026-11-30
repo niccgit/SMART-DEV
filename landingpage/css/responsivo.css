@@ -2,7 +2,8 @@
     :root {
         --margin-left-padrao: 32px
     }
-    .section2 h2 {max-width: calc(90vw - max(534px, 50vw) - 48px);}
+    .section2 h2 {max-width: calc(90vw - max(534px, 50vw) - 48px);
+    }
     .section1 {
         padding: 0;
     }
@@ -13,6 +14,7 @@
         width: auto;
         margin-left: var(--margin-left-padrao);
         margin-right: var(--margin-left-padrao);
+        margin-top: 64px;
     }
     .section3 {
         height: auto;
@@ -30,7 +32,7 @@
     .separador-vertical {
         margin-top: 64px;
     }
-    .aliamento-vertical {
+    .gap {
         gap: 150px;
     }
     nav{
@@ -57,6 +59,12 @@
         left: 50%;
         transform: translateX(-50%);
     }
+    .img-conteiner {
+        max-width: 90vw;
+    }
+    .img-conteiner img {
+        max-width: 85vw;
+    }
     .login {
         top: -80px;
         left: -298px;
@@ -67,5 +75,12 @@
     }
     .smart span {
         display: none;
+    }
+    footer {
+        padding-top: 24px;
+        gap: 32px;
+    }
+    .small-text {
+        margin-top: 24px;
     }
 }
