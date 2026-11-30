@@ -24,7 +24,9 @@
 .aliamento-vertical {
     display: flex;
     flex-direction: column;
-    gap: 64px;
+}
+.gap {
+    gap: 32px;
 }
 .space-around {
     justify-content: space-around;
