@@ -839,3 +839,13 @@ elif tela == "Fila de montagem":
         }
         escolha = st.selectbox("Selecione um pedido", list(mapa.keys()))
         pedido = mapa[escolha]
+
+        st.subheader(f"Pedido #{pedido['id']}")
+        st.write(f"**Cliente:** {pedido['nome_cliente']}")
+        st.write(f"**Status:** {pedido['status']}")
+        st.write(f"**Entrega:** {pedido['data_hora_entrega']}")
+        st.write(f"**Buquê:** {pedido['variacao_buque']}")
+        st.write(f"**Acessório:** {pedido['variacao_acessorio']}")
+        st.write(f"**Quantidade:** {pedido['qtd_itens']}")
+        st.write(f"**Mensagem do cartão:** {pedido['mensagem_cartao'] or 'Sem mensagem'}")
+        st.write(f"**Endereço:** {pedido['endereco_entrega']}")
