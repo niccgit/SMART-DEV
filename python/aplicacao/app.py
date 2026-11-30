@@ -154,6 +154,7 @@ def excluir_pedido(pedido):
             st.session_state.msg_pedido_excluido = mensagem
             st.rerun()
 
+
 if "usuario_logado" not in st.session_state:
     st.session_state.usuario_logado = None
 
@@ -187,34 +188,6 @@ if st.session_state.usuario_logado is None:
         st.caption("Altere a senha da conta administrativa após o primeiro acesso.")
     st.stop()
 
-with st.sidebar:
-    st.title("Com carinho, Flor")
-    st.write(f"**{usuario['nome_completo']}**")
-    st.caption(setor_usuario)
-    st.divider()
-
-    visiveis = list(setores.keys()) if eh_admin else [setor_usuario]
-
-    for setor in visiveis:
-        paginas = setores.get(setor, [])
-        with st.expander(setor, expanded=(st.session_state.tela_atual in paginas)):
-            for pagina in paginas:
-                if st.button(
-                    pagina,
-                    key=f"menu_{pagina}",
-                    use_container_width=True,
-                    type="primary" if st.session_state.tela_atual == pagina else "secondary"
-                ):
-                    st.session_state.tela_atual = pagina
-                    st.rerun()
-
-    st.divider()
-    if st.button("Sair", use_container_width=True):
-        st.session_state.usuario_logado = None
-        st.session_state.tela_atual = None
-        st.rerun()
-
-tela = st.session_state.tela_atual
 usuario = buscar_usuario(st.session_state.usuario_logado["id"])
 if not usuario or usuario["situacao"] != "Ativo":
     st.session_state.usuario_logado = None
@@ -316,7 +289,7 @@ elif tela == "Gerenciar usuários":
             horizontal=True
         )
 
-       if acao == "Editar dados":
+        if acao == "Editar dados":
             with st.form("editar_funcionario"):
                 novo_nome = st.text_input("Nome completo", funcionario["nome_completo"])
                 novo_cpf = st.text_input("CPF", funcionario["cpf"])
@@ -687,7 +660,7 @@ elif tela == "Catálogo de produtos":
     else:
         st.info("Nenhum produto encontrado.")
 
-  st.subheader("Cadastrar produto")
+    st.subheader("Cadastrar produto")
     with st.form("novo_produto", clear_on_submit=True):
         tipo = st.selectbox("Tipo", ["Buquê", "Acessório"])
         nome = st.text_input("Nome do produto")
@@ -711,7 +684,7 @@ elif tela == "Catálogo de produtos":
             st.success("Produto cadastrado.")
             st.rerun()
 
-  if produtos:
+    if produtos:
         st.subheader("Editar ou alterar situação")
         mapa = {
             f"#{p['id']} - {p['nome']} ({p['variacao']})": p
@@ -772,7 +745,7 @@ elif tela == "Estoque":
     else:
         st.info("Não há produtos ativos cadastrados.")
 
-   st.subheader("Registrar movimentação")
+    st.subheader("Registrar movimentação")
     modo = st.radio("Tipo de movimentação", ["Entrada", "Saída"], horizontal=True)
     lista = banco.listar_produtos_estoque()
 
@@ -849,7 +822,6 @@ elif tela == "Fila de montagem":
         st.write(f"**Quantidade:** {pedido['qtd_itens']}")
         st.write(f"**Mensagem do cartão:** {pedido['mensagem_cartao'] or 'Sem mensagem'}")
         st.write(f"**Endereço:** {pedido['endereco_entrega']}")
-
 
         if pedido["status"] == "Pendente":
             if st.button("Iniciar montagem"):
