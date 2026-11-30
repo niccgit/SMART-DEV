@@ -284,3 +284,40 @@ def atualizar_status_pedido(id_pedido, novo_status):
     executar("UPDATE pedidos SET status = ? WHERE id = ?",
              (novo_status, id_pedido))
     return True, "Status do pedido atualizado com sucesso!"
+
+def listar_estoque():
+    produtos = consultar(
+        """
+        SELECT id, nome, tipo, quantidade, estoque_minimo
+        FROM produtos
+        WHERE situacao = 'Ativo'
+        ORDER BY nome
+        """
+    )
+    resultado = []
+    for produto in produtos:
+        quantidade = produto["quantidade"]
+        minimo = produto["estoque_minimo"]
+        situacao = (
+            "Zerado" if quantidade <= 0
+            else "Baixo" if quantidade <= minimo
+            else "Normal"
+        )
+        resultado.append({
+            "id": produto["id"],
+            "produto": produto["nome"],
+            "tipo": produto["tipo"],
+            "quantidade": quantidade,
+            "situacao": situacao
+        })
+    return resultado
+
+def listar_produtos_estoque():
+    return consultar(
+        """
+        SELECT id, nome, variacao, quantidade
+        FROM produtos
+        WHERE situacao = 'Ativo'
+        ORDER BY nome
+        """
+    )
