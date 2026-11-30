@@ -869,3 +869,10 @@ elif tela == "Fila de montagem":
                     st.error(mensagem)
         else:
             st.success("Este pedido já foi finalizado.")
+
+else:
+    st.warning("Tela não encontrada ou sem permissão de acesso.")
+    if eh_admin:
+        st.info("Selecione uma tela pelo menu lateral.")
+    else:
+        st.info("Seu usuário não possui acesso a esta tela.")
