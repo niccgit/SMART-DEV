@@ -263,3 +263,24 @@ def autenticar_adm_exclusao(email_ou_nome, senha):
         )
     )
     return bool(resultado)
+
+def listar_pedidos():
+    return consultar("SELECT * FROM pedidos ORDER BY id DESC")
+
+def listar_pedidos_montagem():
+    return listar_pedidos()
+
+def excluir_pedido(id_pedido):
+    executar("DELETE FROM pedidos WHERE id = ?", (id_pedido,))
+    return True, "Pedido excluído com sucesso!"
+
+def atualizar_status_pedido(id_pedido, novo_status):
+    status_permitidos = ["Pendente", "Em progresso", "Finalizado"]
+    if novo_status not in status_permitidos:
+        return False, "Status inválido."
+    existe = consultar("SELECT id FROM pedidos WHERE id = ?", (id_pedido,))
+    if not existe:
+        return False, "Pedido não encontrado."
+    executar("UPDATE pedidos SET status = ? WHERE id = ?",
+             (novo_status, id_pedido))
+    return True, "Status do pedido atualizado com sucesso!"
