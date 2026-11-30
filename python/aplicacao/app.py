@@ -751,3 +751,23 @@ elif tela == "Catálogo de produtos":
                 executar("UPDATE produtos SET situacao = 'Ativo' WHERE id = ?", (produto["id"],))
                 st.success("Produto ativado.")
                 st.rerun()
+
+
+elif tela == "Estoque":
+    st.header("Visão do estoque")
+
+    estoque = banco.listar_estoque()
+    if estoque:
+        st.dataframe(pd.DataFrame([
+            {
+                "PRODUTO": p["produto"],
+                "TIPO": p["tipo"],
+                "QUANTIDADE": p["quantidade"],
+                "SITUAÇÃO": p["situacao"]
+            } for p in estoque
+        ]), use_container_width=True, hide_index=True)
+        baixos = [p for p in estoque if p["situacao"] in ("Baixo", "Zerado")]
+        if baixos:
+            st.warning(f"{len(baixos)} produto(s) com estoque baixo ou zerado.")
+    else:
+        st.info("Não há produtos ativos cadastrados.")
