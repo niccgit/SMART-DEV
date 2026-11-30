@@ -145,6 +145,7 @@ body{
 .img-conteiner-alt img {
     position: relative;
     left: 10%;
+    border-radius: 20px;
 }
 .img-conteiner {
     height: 405px;
@@ -155,12 +156,13 @@ body{
 }
 .img-conteiner img{
     width: 550px;
-    height: 400px;
+    /* height: 400px; */
     position: relative;
     top: 32px;
     left: 50%;
     transform: translateX(-50%);
     border-radius: 20px;
+    border: solid var(--contrast) 4px;
 }
 .back {
     z-index: -100;
