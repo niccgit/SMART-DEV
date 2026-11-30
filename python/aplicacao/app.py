@@ -771,3 +771,20 @@ elif tela == "Estoque":
             st.warning(f"{len(baixos)} produto(s) com estoque baixo ou zerado.")
     else:
         st.info("Não há produtos ativos cadastrados.")
+
+   st.subheader("Registrar movimentação")
+    modo = st.radio("Tipo de movimentação", ["Entrada", "Saída"], horizontal=True)
+    lista = banco.listar_produtos_estoque()
+
+    if lista:
+        mapa = {f"{p['nome']} (código {p['id']})": p["id"] for p in lista}
+        with st.form("form_movimentacao_estoque"):
+            escolhido = st.selectbox("Produto", list(mapa.keys()))
+            qtd = st.number_input("Quantidade", min_value=1, step=1, value=1)
+            motivo = ""
+            if modo == "Saída":
+                motivo = st.selectbox(
+                    "Motivo da saída",
+                    ["Venda", "Montagem", "Perda/avaria", "Ajuste de estoque", "Outro"]
+                )
+            salvar = st.form_submit_button("Registrar")
