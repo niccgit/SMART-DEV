@@ -849,3 +849,23 @@ elif tela == "Fila de montagem":
         st.write(f"**Quantidade:** {pedido['qtd_itens']}")
         st.write(f"**Mensagem do cartão:** {pedido['mensagem_cartao'] or 'Sem mensagem'}")
         st.write(f"**Endereço:** {pedido['endereco_entrega']}")
+
+
+        if pedido["status"] == "Pendente":
+            if st.button("Iniciar montagem"):
+                sucesso, mensagem = banco.atualizar_status_pedido(pedido["id"], "Em progresso")
+                if sucesso:
+                    st.success(mensagem)
+                    st.rerun()
+                else:
+                    st.error(mensagem)
+        elif pedido["status"] == "Em progresso":
+            if st.button("Finalizar pedido"):
+                sucesso, mensagem = banco.atualizar_status_pedido(pedido["id"], "Finalizado")
+                if sucesso:
+                    st.success("Pedido finalizado e pronto para despacho.")
+                    st.rerun()
+                else:
+                    st.error(mensagem)
+        else:
+            st.success("Este pedido já foi finalizado.")
