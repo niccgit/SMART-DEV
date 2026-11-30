@@ -823,3 +823,19 @@ elif tela == "Estoque":
         ]), use_container_width=True, hide_index=True)
     else:
         st.info("Nenhuma movimentação de estoque registrada.")
+
+
+elif tela == "Fila de montagem":
+    st.header("Fila de montagem")
+
+    pedidos = banco.listar_pedidos_montagem()
+    if not pedidos:
+        st.info("Não há pedidos na fila de montagem.")
+    else:
+        pedidos.sort(key=lambda p: (p["status"] == "Finalizado", p["id"]))
+        mapa = {
+            f"Pedido #{p['id']} - {p['nome_cliente']} - {p['status']}": p
+            for p in pedidos
+        }
+        escolha = st.selectbox("Selecione um pedido", list(mapa.keys()))
+        pedido = mapa[escolha]
