@@ -4,7 +4,7 @@ from contextlib import closing
 from datetime import datetime
 
 DB_NAME = "floricultura.db"
-email_root = "root@email.com"
+email_root = "root"
 senha_root = "1234"
 
 def conectar():
