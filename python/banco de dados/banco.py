@@ -321,3 +321,65 @@ def listar_produtos_estoque():
         ORDER BY nome
         """
     )
+
+def registrar_entrada_estoque(id_produto, quantidade, motivo="Reposição"):
+    if quantidade <= 0:
+        return False, "Informe uma quantidade maior que zero."
+    with closing(conectar()) as conexao:
+        cursor = conexao.cursor()
+        produto = cursor.execute(
+            "SELECT id FROM produtos WHERE id = ? AND situacao = 'Ativo'",
+            (id_produto,)
+        ).fetchone()
+        if produto is None:
+            return False, "Produto não encontrado ou inativo."
+        cursor.execute(
+            "UPDATE produtos SET quantidade = quantidade + ? WHERE id = ?",
+            (quantidade, id_produto)
+        )
+        cursor.execute(
+            """
+            INSERT INTO movimentacoes_estoque
+            (produto_id, tipo, quantidade, motivo, data)
+            VALUES (?, 'Entrada', ?, ?, ?)
+            """,
+            (id_produto, quantidade, motivo,
+             datetime.now().strftime("%d/%m/%Y %H:%M:%S"))
+        )
+        conexao.commit()
+    return True, "Entrada registrada com sucesso."
+
+def registrar_saida_estoque(id_produto, quantidade, motivo):
+    if quantidade <= 0:
+        return False, "Informe uma quantidade maior que zero."
+    if not motivo:
+        return False, "Selecione o motivo da saída."
+    with closing(conectar()) as conexao:
+        cursor = conexao.cursor()
+        produto = cursor.execute(
+            """
+            SELECT quantidade FROM produtos
+            WHERE id = ? AND situacao = 'Ativo'
+            """,
+            (id_produto,)
+        ).fetchone()
+        if produto is None:
+            return False, "Produto não encontrado ou inativo."
+        if quantidade > produto["quantidade"]:
+            return False, "A quantidade de saída é maior que o estoque disponível."
+        cursor.execute(
+            "UPDATE produtos SET quantidade = quantidade - ? WHERE id = ?",
+            (quantidade, id_produto)
+        )
+        cursor.execute(
+            """
+            INSERT INTO movimentacoes_estoque
+            (produto_id, tipo, quantidade, motivo, data)
+            VALUES (?, 'Saída', ?, ?, ?)
+            """,
+            (id_produto, quantidade, motivo,
+             datetime.now().strftime("%d/%m/%Y %H:%M:%S"))
+        )
+        conexao.commit()
+    return True, "Saída registrada com sucesso."
+
