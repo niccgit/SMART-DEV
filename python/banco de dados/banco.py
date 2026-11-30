@@ -177,3 +177,59 @@ def listar_usuarios():
         ORDER BY id
         """
     )
+
+def cadastrar_usuario(nome, cpf, setor, email, senha):
+    nome, cpf, setor, email = (
+        nome.strip(), cpf.strip(), setor.strip(), email.strip()
+    )
+    if not all((nome, cpf, setor, email, senha)):
+        return False, "Preencha todos os campos."
+    erro = validar_senha(senha)
+    if erro:
+        return False, erro
+
+    try:
+        executar(
+            """
+            INSERT INTO usuarios
+            (nome_completo, cpf, setor, email_corporativo, senha, situacao)
+            VALUES (?, ?, ?, ?, ?, 'Ativo')
+            """,
+            (nome, cpf, setor, email, criptografar_senha(senha))
+        )
+        return True, "Funcionário cadastrado com sucesso!"
+    except sqlite3.IntegrityError:
+        return False, "CPF ou e-mail já cadastrado."
+
+def atualizar_usuario(id_usuario, nome, setor, situacao, nova_senha="",
+                      cpf=None, email=None):
+    if not nome.strip():
+        return False, "O nome não pode ficar vazio."
+    if nova_senha:
+        erro = validar_senha(nova_senha)
+        if erro:
+            return False, erro
+
+    campos = ["nome_completo = ?", "setor = ?", "situacao = ?"]
+    valores = [nome.strip(), setor, situacao]
+
+    if cpf is not None:
+        campos.append("cpf = ?")
+        valores.append(cpf.strip())
+    if email is not None:
+        campos.append("email_corporativo = ?")
+        valores.append(email.strip())
+    if nova_senha:
+        campos.append("senha = ?")
+        valores.append(criptografar_senha(nova_senha))
+
+    valores.append(id_usuario)
+    try:
+        executar(
+            f"UPDATE usuarios SET {', '.join(campos)} WHERE id = ?",
+            tuple(valores)
+        )
+        return True, "Funcionário atualizado com sucesso!"
+    except sqlite3.IntegrityError:
+        return False, "CPF ou e-mail já cadastrado por outro funcionário."
+
