@@ -1,7 +1,7 @@
 $TTL 86400
 
-@ IN SPA ns1.delivery.test.admin.delivery.test. (
-    2026112401
+@ IN SOA ns1.delivery.test. admin.delivery.test. (
+    2026113001
     3600
     1800
     604800
