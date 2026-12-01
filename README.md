@@ -19,6 +19,14 @@
 | Criação e edição da Documentação de Requisitos | Nicolly e Giovanna |
 | Criação dos Wireframes | Todos os integrantes |
 
+### LIMA
+
+| Tarefa | Responsável(is) |
+|---|---|
+| Protótipo da Landing Page no FIGMA | Giovanna |
+| Código da Landing Page no HTML/CSS | Gabriel |
+| Responsividade da Landing Page no HTML/CSS | Gabriel |
+
 ## Entregas 
 
 Acesse as entregas aqui: 
