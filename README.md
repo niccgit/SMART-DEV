@@ -8,6 +8,17 @@
 | Gabriel Leite Camandona | [![GitHub](https://img.shields.io/badge/GITHUB-GABRIEL--CAMANDONA-000000?style=for-the-badge&logo=github&labelColor=555555)](https://github.com/Gabriel-Camandona) |
 | Nicolly de Jesus Lima | [![GitHub](https://img.shields.io/badge/GITHUB-NICCGIT%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20-000000?style=for-the-badge&logo=github&labelColor=555555)](https://github.com/niccgit) |
 
+## Divisão de Tarefas
+
+### LER
+
+| Tarefa | Responsável(is) |
+|---|---|
+| Definição do nicho de mercado | Todos os integrantes |
+| Definição do escopo do projeto | Todos os integrantes |
+| Criação e edição da Documentação de Requisitos | Nicolly e Giovanna |
+| Criação dos Wireframes | Todos os integrantes |
+
 ## Entregas 
 
 Acesse as entregas aqui: 
