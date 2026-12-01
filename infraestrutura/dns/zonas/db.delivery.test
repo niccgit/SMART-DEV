@@ -1,7 +1,7 @@
 $TTL 86400
 
 @ IN SOA ns1.delivery.test. admin.delivery.test. (
-    2026113001
+    2026113002
     3600
     1800
     604800
@@ -10,7 +10,7 @@ $TTL 86400
 
 @ IN NS ns1.delivery.test.
 
-ns1 IN A 10.107.140.21
-@ IN A 10.107.140.21
-www IN A 10.107.140.21
-app IN A 10.107.140.21
+ns1 IN A 192.168.56.1
+@ IN A 192.168.56.1
+www IN A 192.168.56.1
+app IN A 192.168.56.1
