@@ -123,12 +123,13 @@ body{
 
 .section2 h2{
     font-size: 50px;
-    width: 585px;
+    /* width: 585px; */
     font-weight: 500;
-    margin-left: var(--margin-left-padrao);
+    /* margin-left: var(--margin-left-padrao); */
     margin-top: 128px;
     color: var(--main-color);
-    max-width: calc(90vw - max(534px, 50vw) - 48px);
+    /* max-width: calc(90vw - max(534px, 50vw) - 48px); */
+    text-align: center;
 }
 .img-conteiner-alt {
     width: 50vw;
@@ -148,9 +149,10 @@ body{
     border-radius: 20px;
 }
 .img-conteiner {
+    position: relative;
     height: 405px;
     width: 590px;
-    background-color: var(--contrast);
+    background-color: var(--bg-alt);
     margin-left: var(--margin-left-padrao);
     border-radius: 20px;
 }
@@ -162,15 +164,12 @@ body{
     left: 50%;
     transform: translateX(-50%);
     border-radius: 20px;
-    border: solid var(--contrast) 4px;
+    border: solid var(--bg-alt) 4px;
 }
 .back {
     z-index: -100;
 }
-.anchor1 {
-    position: relative;
-}
-.login {
+.img-conteiner-text {
     position: absolute;
     width: 85vw;
     text-align: right;
@@ -182,7 +181,7 @@ body{
     transform: translateX(275px);
     box-sizing: content-box;
 }
-.login span{
+.img-conteiner-text span{
     max-width: calc(85vw - 590px - 48px);
     word-wrap:break-word;
     display: inline-block;
@@ -222,7 +221,7 @@ body{
     margin-bottom: 32px;
 }
 .card {
-    background-color: var(--contrast);
+    background-color: var(--bg-alt);
     border-radius: 60px;
     height: 400px;
     width: 324px;
