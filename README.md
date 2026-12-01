@@ -14,8 +14,8 @@
 
 | Tarefa | Responsável(is) |
 |---|---|
-| Definição do nicho de mercado | Todos os integrantes |
-| Definição do escopo do projeto | Todos os integrantes |
+| Definição do Nicho de Mercado do projeto | Todos os integrantes |
+| Definição do Escopo do projeto | Todos os integrantes |
 | Criação e edição da Documentação de Requisitos | Nicolly e Giovanna |
 | Criação dos Wireframes | Todos os integrantes |
 
