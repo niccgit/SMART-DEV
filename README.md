@@ -14,18 +14,50 @@
 
 | Tarefa | Responsável(is) |
 |---|---|
-| Definição do Nicho de Mercado do projeto | Todos os integrantes |
-| Definição do Escopo do projeto | Todos os integrantes |
-| Criação e edição da Documentação de Requisitos | Nicolly e Giovanna |
+| Definição do nicho de mercado | Todos os integrantes |
+| Definição do escopo do projeto | Todos os integrantes |
+| Criação e edição da Documentação de Requisitos | Giovanna e Nicolly |
 | Criação dos Wireframes | Todos os integrantes |
 
 ### LIMA
 
 | Tarefa | Responsável(is) |
 |---|---|
-| Protótipo da Landing Page no FIGMA | Giovanna |
-| Código da Landing Page no HTML/CSS | Gabriel |
-| Responsividade da Landing Page no HTML/CSS | Gabriel |
+| Protótipo da Landing Page no Figma | Giovanna |
+| Código da Landing Page em HTML/CSS | Gabriel |
+| Responsividade da Landing Page em HTML/CSS | Gabriel |
+
+### LOPAL
+
+| Tarefa | Responsável(is) |
+|---|---|
+| Criação do código do sistema em Python | Giovanna e Nicolly |
+| Estruturação do sistema com interface gráfica (Streamlit) funcional | Giovanna e Nicolly |
+| Estruturação do sistema com banco de dados (SQLite) funcional | Giovanna e Nicolly |
+| Geração do código-fonte em ZIP | Nicolly |
+
+### SOP
+
+| Tarefa | Responsável(is) |
+|---|---|
+| Criação e configuração da máquina virtual (Windows 10) | Gabriel |
+| Criação e configuração da máquina virtual (Debian 13) | Gabriel |
+| Criação e edição do Relatório de Infraestrutura (SOP e ARI) | Nicolly |
+
+### ARI
+
+| Tarefa | Responsável(is) |
+|---|---|
+| Criação do contêiner DNS | Nicolly |
+| Criação do contêiner Web | Nicolly |
+| Criação do contêiner Python/Streamlit | Gabriel |
+| Criação e edição do Relatório de Infraestrutura (SOP e ARI) | Nicolly |
+
+### Vídeo Pitch
+
+| Tarefa | Responsável(is) |
+|---|---|
+| Defesa do projeto em vídeo | Todos os integrantes |
 
 ## Entregas 
 
