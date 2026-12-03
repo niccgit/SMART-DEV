@@ -226,7 +226,8 @@ body{
     height: 400px;
     width: 324px;
     display: flex;
-    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 }
 .card img {
     border-radius: 50px;
@@ -234,6 +235,12 @@ body{
     width: 270px;
     object-fit: cover;
     margin-top: 24px;
+}
+.card span {
+    color: var(--main-color);
+    font-weight: 700;
+    font-size: 27px;
+    width: 298px;
 }
 
 /*sessão 3*/
